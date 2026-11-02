@@ -7,6 +7,10 @@ CODEX/IMC、DotPlot，以及环境、运行时和发表级质量控制。发布�
 Reusable skills for single-cell and spatial omics, with portable scripts,
 shared resources, explicit evidence contracts and synthetic regression tests.
 
+## 本地实验应用
+
+[Amplify · qRT-PCR 本地实验工作台](apps/amplify-qrtpcr-local/README.md) 覆盖 RNA 抽提到 Ct 登记，支持 96 孔批量选孔、配液计算、附件及备份。每位使用者在自己的电脑独立运行，数据保存在本机。Windows 安装 Node.js 24 后可双击应用目录中的 `start-local.cmd` 启动。
+
 ## 发布范围
 
 | 分组 | 数量 | 内容 |

@@ -1,0 +1,41 @@
+name: qrtpcr-local
+
+on:
+  push:
+    paths:
+      - 'apps/amplify-qrtpcr-local/**'
+      - '.github/workflows/qrtpcr-local.yml'
+  pull_request:
+    paths:
+      - 'apps/amplify-qrtpcr-local/**'
+      - '.github/workflows/qrtpcr-local.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-app:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/amplify-qrtpcr-local
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/amplify-qrtpcr-local/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npm run check
+      - run: npm run test:api

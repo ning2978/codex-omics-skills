@@ -1,0 +1,13 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+data/
+backups/
+outputs/
+*.sqlite*
+*.db*
+*.log
+.DS_Store
+Thumbs.db
