@@ -110,3 +110,8 @@ Default to PNG with no explanatory text below the figure. Put methods, provenanc
 and qualifications in documentation/result records; preserve meaningful axes,
 ticks, panel labels, program strips, legends and color bars. Choose titles for
 the task and inspect exported PNGs for overlap, cropping and excessive margins.
+
+## Export review
+
+Keep a unique category-to-hex map across panels and check legends against plotted values. Inspect margins, cropping and overlaps. Keep methods outside the figure. For requested PDF or archive exports, preserve editable labels, embed fonts, extract expected text and inspect a rendered copy. Rasterize dense points only.
+Use measured, traceable naming markers for presentation. Verify aliases and coverage. Reserve competing programs and generic states for review. For merged labels recompute statistics from member cells before scaling.

@@ -102,8 +102,7 @@ def discover(global_root: Path, project_root: Path | None) -> list[Skill]:
         root = global_root / category
         if root.exists():
             candidates.extend(("global", path) for path in root.rglob("SKILL.md"))
-    candidates.extend(("global", path) for path in global_root.glob("render-*/SKILL.md"))
-    candidates.extend(("global", path) for path in global_root.glob("publication-grade-omics-analysis/SKILL.md"))
+    candidates.extend(("global", path) for path in global_root.glob("*/SKILL.md"))
     if project_root is not None and (project_root / "skills").exists():
         candidates.extend(("project", path) for path in (project_root / "skills").glob("*/SKILL.md"))
 

@@ -1,0 +1,6 @@
+obs_name,sample_roi,type,Epithelial,Myeloid,Mast
+a,A,Epithelial,0,1,0
+b,A,Myeloid,1,0,0
+c,A,Epithelial,0,0,0
+d,B,Myeloid,0,1,0
+e,B,Myeloid,0,1,0

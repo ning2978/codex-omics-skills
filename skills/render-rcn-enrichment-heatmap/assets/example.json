@@ -1,0 +1,7 @@
+{
+  "namespace": "example/radius80/K2/seed42",
+  "phenotype": "type",
+  "features": ["Epithelial", "Myeloid", "Mast"],
+  "title": "Neighborhood enrichment",
+  "limit": 3
+}

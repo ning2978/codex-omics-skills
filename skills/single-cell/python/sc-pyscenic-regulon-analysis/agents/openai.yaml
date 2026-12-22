@@ -1,4 +1,4 @@
 interface:
-  display_name: "pySCENIC Regulons"
-  short_description: "Regulon activity with AUCell"
-  default_prompt: "Use $sc-pyscenic-regulon-analysis to interpret pySCENIC regulon activity in AnnData."
+  display_name: "pySCENIC Regulon Analysis"
+  short_description: "Run, smoke-test and validate official pySCENIC workflows"
+  default_prompt: "Use $sc-pyscenic-regulon-analysis to run full inference, a technical smoke test, or read-only validation and interpretation of existing regulons."

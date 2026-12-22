@@ -1,0 +1,11 @@
+{
+  "id": "SC27",
+  "version": "0.8.0",
+  "name": "亚群表达热图",
+  "source": "http://mp.weixin.qq.com/s?__biz=MzAxMDkxODM1Ng==&mid=2247545586&idx=1&sn=062104788beef1fa75fef0947bc429d4&chksm=9b4b7249ac3cfb5f6fe092407d885350c344ac3521682367413a46efd8774766e614670407fd#rd",
+  "source_role": "公众号教程作者；原始代码逐字节保留",
+  "license": "教程/既有脚本未注明统一再分发许可；保留归属",
+  "method_sha256": "7fd6d530ca5ae4ad78389ebbec7ee33ac1d630bd08224dee8229e4c2e8768a3d",
+  "reference_sha256": "f46acc8d5aa3ed577cb80a54e0410fe793675e1d84fedd9fa9a5fc88fd77ff00",
+  "implementation": "Independent Python / Matplotlib implementation. Original synthetic fixture. No external runtime or original renderer bundled."
+}

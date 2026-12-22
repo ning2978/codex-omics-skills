@@ -130,6 +130,24 @@ Do not route by tissue or project name unless historical reproduction requires a
 - CODEX/IMC:
   - `spatial/high-resolution/codex-imc/codex-imc-neighborhood-analysis`
 
+### Protein, annotation, spatial exports and visualization
+
+- `codex-protein-clustering`
+- `render-codex-dotplot`
+- `render-connected-stacked-bar`
+- `render-enrichment`
+- `render-expression-heatmap`
+- `render-marker-dotplot`
+- `render-rcn-enrichment-heatmap`
+- `render-umap`
+- `render-velocity-streamlines`
+- `single-cell/r/sc-sctenifoldknk`
+- `spatial/high-resolution/xenium/xenium-tumor-boundary`
+- `t-cell-annotation`
+- `xenium-explorer-cell-groups`
+- `xenium-explorer-package`
+- `xenium-foreign-gene-mask`
+
 ## Consolidation Rules
 
 - Keep one stage router per modality.

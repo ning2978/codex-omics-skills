@@ -4,6 +4,8 @@ Read when assigning or auditing biological identities, subtypes, states, or spat
 
 ## Differential ranking and the candidate view
 
+Before reusing evidence, match its cell universe, cluster namespace/key and membership, expression source, feature universe and annotation version to the requested object. A copied `uns` record, historical PASS, filename or matching cluster numbers is not sufficient. Check the actual marker table and run records; stale provenance and missing artifacts are evidence gaps, not proof of wrong biology. If a registered required source is unavailable, stop the dependent join/claim, report the exact gap and continue only independent supported work; never substitute a newer candidate or lower-priority source without the declared fallback. Do not regenerate evidence or repair registries merely to finish a read-only audit.
+
 - The FindAllMarkers-style comparison is each declared cluster versus the remaining retained observations. Record the cluster key, cell scope, comparator, matrix, method, feature filter, group sizes, and candidate filters; a restricted comparator must be explicit.
 - Use all available genes passing the declared expression filter, independently of HVGs. Preserve prior feature restrictions in the scope statement. An HVG-only object cannot provide all-gene annotation evidence; retrieve an aligned all-gene source when available, otherwise declare the limitation.
 - Use explicit unintegrated, unscaled normalized log expression for ordinary marker ranking. Detection fractions come from `>0` in the declared nonnegative unscaled expression or separately declared counts; record whether correction changed zero patterns. PCA, batch-corrected embeddings, BANKSY features, and neighborhood-composition matrices cannot supply gene-expression effects or detection.
@@ -20,6 +22,36 @@ Audit panel availability before DE filtering. Keep availability, detection, and 
 Review measured panel genes whether or not they are HVGs, significant, or in the top-N table. Use detection, expression/effect, specificity against plausible alternatives, and coherence across the program. A shared lineage marker can support identity without being differentially expressed between two related clusters. Conversely, a highly ranked state gene or one foreign-lineage gene cannot establish a new identity. An absent program can weaken an interpretation only when the assay measures informative genes with adequate detection power.
 
 When two programs conflict, inspect cell-level detection if needed: separate subsets within a cluster differ from coordinated co-detection in the same cells. Cluster averages or a module score alone cannot distinguish them. Sparse detection limits both conclusions; avoid requiring every cell to express every marker. Module scores are optional supporting summaries, with their feature/control choices recorded.
+
+For masked/transformed branches, judge the candidate in its declared analysis matrix and preserve original-expression competing evidence separately. Audit whether the transformation removed genes that distinguish the proposed identity from its alternatives, and inspect per-cell loss tails and unit-specific loss rather than only the global mean. A retained gene can increase after library renormalization without gaining molecules. Raw/masked agreement is a sensitivity check on the same cells, not independent validation. Do not extrapolate a selected lineage branch to all cells of that lineage in the tissue.
+
+Epithelial identity, a neuroendocrine-like program, EMT-like state, and malignancy are distinct claims. Tumor location or a marker program alone does not establish malignant origin. When malignancy is requested, combine appropriate normal references and pathology, DNA or carefully reviewed expression-CNV evidence if available; expression-CNV is supporting inference, not automatic truth. Targeted panels may not support reliable CNV inference. If this evidence is unavailable or outside scope, leave malignancy unassigned rather than requiring a new experiment for ordinary identity annotation.
+
+## Within-lineage subtype interpretation
+
+For scRNA/snRNA and segmented Xenium cells, review target-lineage identity before assigning a within-lineage subtype. Selection into a lineage branch or an existing broad label is not proof of that identity. Once supported, prioritize its endogenous subtype programs using coordinated expression, specificity against plausible alternatives, cell-level distributions and sample/biological-unit support. Review informative measured genes beyond the top-ranked candidate view under the all-available-gene contract above.
+
+When foreign-lineage interference is suspected, high marker rank or expression alone must not determine subtype naming or justify discounting the signal. Assess the competing program and evidence for interference, including assay-appropriate QC when available. Keep foreign signals in the complete statistics and competing-evidence record; record which signals receive lower interpretive weight, the supporting evidence, why they are less informative for subtype identity, and remaining uncertainty. Shared functional genes, coordinated biological mixed states and initial broad-compartment misassignment cannot simply be dismissed as interference. If these alternatives remain unresolved, preserve the uncertainty in the label and decision.
+
+Apply these decision checks:
+
+| Evidence pattern | Annotation decision |
+|---|---|
+| Supported target identity and clear endogenous subtype program, with accompanying foreign signals supported as interference | Name the subtype from the endogenous program; retain the foreign evidence and the rationale for its lower weight. |
+| Insufficient endogenous subtype evidence and a strong foreign program | Keep a broad label only if its identity is supported; otherwise use `review/unresolved` or an appropriately qualified candidate. Review broad-compartment misassignment rather than forcing the selected target subtype. |
+| Coordinated same-cell expression of two programs, or prominent shared functional genes | Preserve a mixed-state explanation and competing interpretations; shared function alone does not establish either subtype. Do not automatically call contamination or discount one program. |
+
+This is an annotation-interpretation rule only: interpretive masking does not zero genes, alter expression or marker statistics, modify clustering inputs, recluster or delete cells. It neither invokes nor changes a separate gene-masking workflow. Existing transformed branches retain their declared matrix contract and original competing evidence as described above. Preserve candidate/review/unresolved grades; prioritizing endogenous evidence does not promote a label to formal annotation.
+
+## T/NK identity and state review
+
+In T/NK reviews, assess complementary measured lineage and subtype programs in the actual analysis expression. Keep raw competing programs separately when counts were transformed or masked. IFN, proliferation, activation or checkpoint signals alone do not define a new lineage or establish exhaustion.
+
+- Treg regulatory programs and exhaustion require separate evaluation: checkpoint expression may accompany regulatory identity. Record regulatory-program evidence, competing activated conventional T explanations and exhaustion-specific evidence/limitations independently.
+- Cytotoxic T and NK share effector genes. Review measured T-receptor/lineage and NK programs, same-cell versus separate-subset detection, specificity and patient support; shared cytotoxicity alone cannot distinguish them.
+- A single TRDC signal does not establish gamma-delta T identity. Seek complementary measured receptor/lineage evidence and evaluate competing explanations; incomplete panel coverage limits resolution rather than proving absence.
+
+Use context-appropriate sourced programs, not a universal marker-count threshold. Missing panel genes or weak detection cannot be treated as biological negatives. Retain a broad candidate/review identity when finer evidence is insufficient.
 
 ## Biological-unit support and QC
 
@@ -59,3 +91,5 @@ Assign the narrowest identity supported by coherent programs, specificity, unit 
 Before using project annotations, resolve the requested semantic role under the project's guide/registry contract and preserve its join, scope and grade. Native identities, transfer predictions, EPI subtypes and RCN fields cannot replace each other. Annotation writes require the requested scope and applicable validation; review does not itself update a registry or formalize a candidate. For review-only work, evidence tables suffice without creating an annotated H5AD.
 
 Before accepting a review, check that each requested group has marker, panel, unit and QC evidence or an explicit limitation, and that the recorded decision addresses material conflicts. Preserve source objects, keys and existing evidence grades. Generate requested figures as PNG under the repository output policy.
+
+Report structural/numerical validation separately from biological support and operational or user-approved status. Technical PASS or permission to use a label does not measure its accuracy. Existing labels used to select an integration, marker program or resolution are not independent truth for validating that choice. Likewise, seed stability, agreement between algorithms and leave-unit-out sensitivity on the discovery data do not by themselves establish accuracy or external replication. Use the [strategy and validation guide](annotation-strategy-validation.md) when method selection or a validation study is in scope.

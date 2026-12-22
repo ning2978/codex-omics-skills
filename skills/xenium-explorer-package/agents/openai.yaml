@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xenium Explorer 文件包整理"
+  short_description: "整理本地或百度网盘 Xenium 原始文件为可下载的 Explorer 精简包"
+  default_prompt: "请使用 $xenium-explorer-package 检查并整理 Xenium 原始输出，生成可整目录下载的 Explorer 文件包并核验复制结果。"

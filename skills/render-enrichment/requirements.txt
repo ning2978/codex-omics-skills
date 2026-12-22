@@ -1,0 +1,5 @@
+# Python >= 3.10. PDF checks require Poppler CLI (pdffonts, pdftotext, pdftoppm).
+matplotlib>=3.8
+numpy>=1.24
+Pillow>=10
+fonttools>=4.40

@@ -22,6 +22,15 @@ def load_catalog(repo_root: Path) -> list[dict[str, str]]:
     records = payload.get("skills")
     if not isinstance(records, list):
         raise ValueError("catalog.json does not contain a skills list")
+    if not records or len({r["name"] for r in records}) != len(records):
+        raise ValueError("Empty or duplicate skill catalog")
+    manifest = json.loads((repo_root / "dependencies.json").read_text())
+    if set(manifest) != {r["name"] for r in records}:
+        raise ValueError("Catalog and dependency manifest disagree")
+    for r in records:
+        entry = manifest[r["name"]]
+        if r["dependencies"] != sorted(set(entry["skills"])) or r["shared_resources"] != sorted(set(entry["resources"])):
+            raise ValueError("Stale dependency closure")
     return records
 
 

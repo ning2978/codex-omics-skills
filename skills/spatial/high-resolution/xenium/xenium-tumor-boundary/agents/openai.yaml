@@ -1,0 +1,6 @@
+interface:
+  display_name: "Xenium 肿瘤边界"
+  short_description: "建立、比较、验证并锁定 Xenium 肿瘤区域边界，复用公共几何与外侧分区"
+  default_prompt: "使用 $xenium-tumor-boundary，解析当前队列的边界入口并标记严格外侧区域。"
+policy:
+  allow_implicit_invocation: true

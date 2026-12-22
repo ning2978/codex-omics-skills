@@ -1,0 +1,4 @@
+interface:
+  display_name: "CODEX 蛋白粗聚类与注释审核"
+  short_description: "按实际面板进行 CODEX 粗聚类或已有簇标注，以多 marker 程序和逐簇证据综合审核"
+  default_prompt: "使用 $codex-protein-clustering，按我的请求新建 CODEX 粗聚类或仅审核已有簇，依据实际面板完成多 marker 初筛和逐簇综合审核；仅审核时保留原对象、簇编号和 UMAP。"

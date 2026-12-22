@@ -1,0 +1,6 @@
+obs_name,sample_roi,example/radius80/K2/seed42
+e,B,example/radius80/K2/seed42::RCN2
+b,A,example/radius80/K2/seed42::RCN1
+a,A,example/radius80/K2/seed42::RCN1
+d,B,example/radius80/K2/seed42::RCN2
+c,A,unassigned

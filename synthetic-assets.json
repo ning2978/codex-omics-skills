@@ -1,0 +1,9 @@
+{
+  "skills/render-connected-stacked-bar/assets/example.tsv": "d1598455157523b0768a90d3c214fc80466f0e7911c4fd5294591d0156fe11f1",
+  "skills/render-enrichment/assets/example.tsv": "738b3f514c70b49bf89a8124e376078cd30166296b7d163dd70eabaeb0c41c4a",
+  "skills/render-expression-heatmap/assets/example.tsv": "0938e729893af1d3de06d51240d3c981dfabe2cb9d5325874cd61dda53417e7c",
+  "skills/render-marker-dotplot/assets/example.tsv": "0938e729893af1d3de06d51240d3c981dfabe2cb9d5325874cd61dda53417e7c",
+  "skills/render-rcn-enrichment-heatmap/assets/assignments.csv": "2976189b93098ab3e9d8a286ed1ae7e96f2dfb9f0d27b1fe68762269a306d89b",
+  "skills/render-rcn-enrichment-heatmap/assets/counts.csv": "c4d15c491da16ca266cce147e54c97327979804ac4ba361ac63315dcc948f1d3",
+  "skills/render-umap/assets/example.tsv": "7a7f97a533a55601380576666b57d7d67ddeb23a3a3889c41680abb3298ad1fc"
+}

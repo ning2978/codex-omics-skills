@@ -1,0 +1,4 @@
+interface:
+  display_name: "竖向连线堆叠柱图"
+  short_description: "按指定分组与色板绘制带连接带的数量或比例堆叠柱图，检查数值与图例"
+  default_prompt: "用 $render-connected-stacked-bar 把组成表画成竖向连线堆叠柱图，沿用提供的色板和类别顺序。"

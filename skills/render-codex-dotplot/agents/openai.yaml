@@ -1,0 +1,6 @@
+interface:
+  display_name: "CODEX protein DotPlot"
+  short_description: "Render protein DotPlots with validated intensity statistics"
+  default_prompt: "Use $render-codex-dotplot to plot my CODEX protein markers."
+policy:
+  allow_implicit_invocation: true

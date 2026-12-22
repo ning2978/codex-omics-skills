@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import re
+import json
+import hashlib
 import subprocess
 import sys
 from pathlib import Path
@@ -117,6 +119,10 @@ def validate(repo_root: Path) -> list[str]:
             if not target.exists():
                 errors.append(f"{skill_file}: missing resource {resource}")
 
+    examples = json.loads((repo_root / "synthetic-assets.json").read_text())
+    for fixture, digest in examples.items():
+        if not re.fullmatch(r"skills/render-[a-z-]+/assets/[a-z]+\.(csv|tsv)", fixture) or hashlib.sha256((repo_root / fixture).read_bytes()).hexdigest() != digest:
+            errors.append(f"Invalid synthetic example: {fixture}")
     for path in sorted(repo_root.rglob("*")):
         if ".git" in path.parts:
             continue
@@ -126,7 +132,7 @@ def validate(repo_root: Path) -> list[str]:
         if not path.is_file():
             continue
         relative = path.relative_to(repo_root)
-        if path.suffix.lower() in {suffix.lower() for suffix in FORBIDDEN_SUFFIXES}:
+        if str(relative) not in examples and path.suffix.lower() in {suffix.lower() for suffix in FORBIDDEN_SUFFIXES}:
             errors.append(f"{relative}: forbidden data/cache suffix")
         if path.stat().st_size > 1_000_000:
             errors.append(f"{relative}: file is larger than 1 MB")
@@ -193,12 +199,8 @@ def validate(repo_root: Path) -> list[str]:
             detail = (result.stdout + result.stderr).strip()
             errors.append(f"taxonomy audit failed:\n{detail}")
 
-    if len(skill_files) != 44:
-        errors.append(f"expected 44 skills, discovered {len(skill_files)}")
-    for category, expected in {"single-cell": 12, "spatial": 25, "_meta": 4}.items():
-        count = len(list((repo_root / "skills" / category).rglob("SKILL.md")))
-        if count != expected:
-            errors.append(f"{category}: expected {expected} skills, discovered {count}")
+    if set(names) != set(json.loads((repo_root / "dependencies.json").read_text())):
+        errors.append(f"inconsistent skill manifest, discovered {len(skill_files)}")
     return errors
 
 
@@ -210,7 +212,7 @@ def main() -> int:
     if errors:
         print(f"FAILED: {len(errors)} error(s)")
         return 1
-    print("OK: 44 skills passed structure, metadata, link, syntax, and safety checks")
+    print("OK: all declared skills passed structure, metadata, link, syntax, and safety checks")
     return 0
 
 

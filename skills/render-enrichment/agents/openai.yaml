@@ -1,0 +1,4 @@
+interface:
+  display_name: "分组 GO / KEGG 富集图"
+  short_description: "将已有通路结果按组别和数据库绘成横向条形图，显示命中基因数及校正后显著性。"
+  default_prompt: "请使用 $render-enrichment 和已核实的输入绘制分组 GO / KEGG 富集图，核对数值与图例。"

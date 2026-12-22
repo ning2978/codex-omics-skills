@@ -1,0 +1,4 @@
+interface:
+  display_name: "分块表达热图"
+  short_description: "直接显示已验证的长表表达矩阵，沿用基因程序和亚群顺序、注释色条与连续表达色阶。"
+  default_prompt: "请使用 $render-expression-heatmap 和已核实的输入绘制分块表达热图，核对数值与图例。"

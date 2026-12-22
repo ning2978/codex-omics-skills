@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xenium 外源基因屏蔽与重分析"
+  short_description: "单细胞或细胞级空间组学出现大量外源谱系信号时，审核基因、确认后屏蔽并重分析"
+  default_prompt: "使用 $xenium-foreign-gene-mask 从本轮聚类提取目标细胞，先审核外源基因及信号损失，沿用有效确认，仅确认新增或变化部分后独立层置零；屏蔽后 QC 默认仅要求 masked 检测基因数 >30（用户后续明确指定的规则优先），按会话整合选择完整重算与双来源审查。"

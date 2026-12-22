@@ -1,0 +1,4 @@
+interface:
+  display_name: "分类 UMAP"
+  short_description: "从已有坐标绘制带方向箭头的分类 UMAP，等比例保留细胞位置、顺序色板和图例。"
+  default_prompt: "请使用 $render-umap 和已核实的输入绘制分类 UMAP，核对数值与图例。"

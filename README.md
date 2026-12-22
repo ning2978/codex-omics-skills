@@ -1,6 +1,6 @@
 # Codex Omics Skills
 
-44 个可复用 Codex skills，覆盖单细胞 RNA-seq、Visium、Visium HD、Xenium、
+59 个可复用 Codex skills，覆盖单细胞 RNA-seq、Visium、Visium HD、Xenium、
 CODEX/IMC、DotPlot，以及环境、运行时和发表级质量控制。发布副本按本地最新
 方法与证据契约更新；项目专用路径、队列示例和运行结果不随包发布。
 
@@ -16,11 +16,12 @@ shared resources, explicit evidence contracts and synthetic regression tests.
 | 分组 | 数量 | 内容 |
 |---|---:|---|
 | `_meta` | 4 | taxonomy、环境部署、运行时预检、conda/pip 环境策略 |
-| `single-cell` | 12 | QC、整合聚类、marker 注释、样本比较、通信、子聚类、轨迹、regulon、VDJ、Monocle2、R 桥接、workflow |
-| `spatial` | 25 | shared、Visium spot/HD、Xenium、CODEX/IMC，含空间零模型和重分割输入审计 |
+| `single-cell` | 13 | QC、整合聚类、marker 注释、样本比较、通信、子聚类、轨迹、regulon、VDJ、Monocle2、R 桥接、workflow |
+| `spatial` | 26 | shared、Visium spot/HD、Xenium、CODEX/IMC，含空间零模型和重分割输入审计 |
 | 发表级分析 | 1 | 证据、统计与审稿检查 |
 | DotPlot | 2 | scRNA 与 Xenium，共享 native Seurat 数值和渲染引擎 |
-| **总计** | **44** | [`catalog.json`](catalog.json) |
+| 新增通用工具 | 13 | 蛋白聚类、T 细胞、Explorer、基因屏蔽及绘图 |
+| **总计** | **59** | [`catalog.json`](catalog.json) |
 
 同时包含 `_shared/dotplot`、`_shared/spatial`、各 skill 的脚本、参考文档和
 合成数据测试。不包含患者数据、项目 annotation registry、结果、日志、缓存、
@@ -28,6 +29,26 @@ shared resources, explicit evidence contracts and synthetic regression tests.
 
 路由入口为 [skills-taxonomy](skills/_meta/skills-taxonomy/SKILL.md)。
 选择最小相关 skill，并在实际需要时加载其资源；安装依赖不意味着自动运行分析。
+
+## 本轮更新
+
+同步 pySCENIC 运行脚本、注释证据与图件验收规范。新增以下技能，按名称安装会解析关联依赖。
+
+- `codex-protein-clustering`
+- `render-codex-dotplot`
+- `render-connected-stacked-bar`
+- `render-enrichment`
+- `render-expression-heatmap`
+- `render-marker-dotplot`
+- `render-rcn-enrichment-heatmap`
+- `render-umap`
+- `render-velocity-streamlines`
+- `single-cell/r/sc-sctenifoldknk`
+- `spatial/high-resolution/xenium/xenium-tumor-boundary`
+- `t-cell-annotation`
+- `xenium-explorer-cell-groups`
+- `xenium-explorer-package`
+- `xenium-foreign-gene-mask`
 
 ## 安装
 
@@ -80,7 +101,7 @@ python3 skills/_meta/omics-environment-setup/scripts/setup.py create \
 [本次验收](ENVIRONMENT_VALIDATION.md)。
 
 **环境可用不等于已有完整分析 runner。** 基础环境覆盖 Scanpy、Seurat、桥接、
-DotPlot 和 edgeR；没有新增完整 Seurat 分析 skill，也不保证全部 44 skills
+DotPlot 和 edgeR；没有新增完整 Seurat 分析 skill，也不保证全部 59 skills
 的方法运行条件。scVI、cell2location、Monocle2 等仍需对应方法环境与 runtime-preflight。
 
 ## 运行依赖与可移植性
@@ -113,7 +134,7 @@ python -B scripts/validate_repo.py
 python -B -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-覆盖 44 个 skill 的元数据、taxonomy、资源链接、Python 语法、确定性 catalog、
+覆盖 59 个 skill 的元数据、taxonomy、资源链接、Python 语法、确定性 catalog、
 依赖闭包、可移植性和数据/缓存排除；安装测试在临时目录验证全量、单个 DotPlot、
 分类、重复、显式覆盖和 dry-run。GitHub Actions 执行这些检查。
 

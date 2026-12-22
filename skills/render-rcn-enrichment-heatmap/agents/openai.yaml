@@ -1,0 +1,4 @@
+interface:
+  display_name: "RCN 富集倍数热图"
+  short_description: "按同 ROI 背景计算邻居富集倍数并绘制带数值的 RCN 热图"
+  default_prompt: "用 $render-rcn-enrichment-heatmap 复用指定分区，绘制邻居 O/E 热图。"

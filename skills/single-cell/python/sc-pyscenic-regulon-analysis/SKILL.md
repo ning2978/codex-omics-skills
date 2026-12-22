@@ -1,25 +1,41 @@
 ---
 name: sc-pyscenic-regulon-analysis
-description: Run or review the pySCENIC GRN-to-motif-pruning-to-AUCell pipeline, including species database contracts, activity/RSS interpretation and exact cell alignment to AnnData. Use for regulon inference or validated existing outputs.
+description: Run full pySCENIC GRNBoost2-to-cisTarget-to-AUCell inference, explicit sampled technical smoke tests, or read-only validation and interpretation of existing regulons with species database and exact cell-alignment contracts.
 ---
 
 # Skill: sc pySCENIC Regulon Analysis
 
-## Purpose
+## Modes
 
-Use for complete regulatory-network inference or existing-output interpretation; record which stages were supplied versus executed. Generic gene-set scoring belongs to the sample comparison route.
+Choose the requested mode explicitly:
 
-## Environment
+- **Full inference:** all input cells, official GRNBoost2 → cisTarget → AUCell.
+- **Technical smoke test:** explicit sampled cells; verifies execution and artifacts,
+  not biological conclusions. It requires no RSS, annotation summary or figure.
+- **Existing results:** read-only acceptance and interpretation; never rerun missing
+  stages implicitly. Record supplied versus executed stages and missing provenance.
 
-Use a dedicated environment because pySCENIC and loom dependencies are version-sensitive:
+Generic gene-set scoring belongs to the sample comparison route.
 
-```bash
-conda create -n pyscenic_analysis python=3.10
-conda activate pyscenic_analysis
-pip install scanpy pyscenic loompy arboreto
-```
+## Runnable workflow
 
-If reproducing an older pySCENIC run, pin package versions from the project log.
+Read [environment and database contracts](references/environment.md) before setup,
+and [execution and acceptance](references/execution.md) before running scripts.
+Use [run.py](scripts/run.py) for H5AD counts input and [verify.py](scripts/verify.py)
+for read-only acceptance. Python 3.10 / pySCENIC 0.12.1 is the tested baseline;
+use the pinned core dependencies, not an unbounded latest install.
+
+The runner requires explicit species, genome, motif version, ranking files, TF
+list, motif annotation, counts layer, output and full/smoke mode. It starts from
+all genes, defaults to detection in at least three selected cells, rejects
+invalid counts/IDs and audits TF/database coverage. Map stable gene IDs to unique
+symbols explicitly upstream; never silently collapse duplicates. Database overlap
+is technical compatibility evidence, not proof of species or genome identity.
+
+Resume only in the same configuration/environment with matching artifact hashes.
+Use a new output for changed configuration. Empty regulons or validation failure
+fail the run; never relax official thresholds to force success. Technical smoke
+parameters are examples, not mandatory settings for full inference.
 
 ## Inputs
 
@@ -63,8 +79,9 @@ adata = sc.read_h5ad("annotated.h5ad")
 3. **Align cells**
 
 ```python
-from sc_contracts import align_frame  # shared workflow's resolved scripts path
-aligned = align_frame(aucell, adata.obs_names, exact=True)
+if not aucell.index.is_unique or set(aucell.index) != set(adata.obs_names):
+    raise ValueError('Expected exact unique cell set')
+aligned = aucell.loc[adata.obs_names]
 if not aligned.columns.is_unique:
     raise ValueError("Duplicate regulon names")
 adata.obsm["X_aucell"] = aligned
@@ -88,6 +105,9 @@ Default is exact cell set with explicit reordering. Missing/extra cells fail. Pa
    - Compare condition activity on independent biological units, not cell-level p-values. RSS/thresholding is descriptive and data-dependent; record threshold method/seed and sensitivity. Motif-supported GRNs still do not establish causal TF regulation.
 
 ## Output Checks
+
+The last two checks apply when biological interpretation/plots were requested;
+technical smoke acceptance is limited to execution, provenance and artifacts.
 
 - AUCell matrix shape matches AnnData cells after alignment.
 - regulon metadata includes target counts and database/species provenance.

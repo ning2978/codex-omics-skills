@@ -1,0 +1,9 @@
+group	database	term	direction	correction	count	fdr	pvalue
+基线组	GO BP	示例条目	higher	BH by group and database	2	0.01	0.0001
+基线组	GO BP	A long example pathway name for testing label wrapping across multiple lines	higher	BH by group and database	3	0.005	5e-05
+基线组	KEGG	示例条目	higher	BH by group and database	2	0.01	0.0001
+基线组	KEGG	A long example pathway name for testing label wrapping across multiple lines	higher	BH by group and database	3	0.005	5e-05
+随访组	GO BP	示例条目	higher	BH by group and database	2	0.01	0.0001
+随访组	GO BP	A long example pathway name for testing label wrapping across multiple lines	higher	BH by group and database	3	0.005	5e-05
+随访组	KEGG	示例条目	higher	BH by group and database	2	0.01	0.0001
+随访组	KEGG	A long example pathway name for testing label wrapping across multiple lines	higher	BH by group and database	3	0.005	5e-05

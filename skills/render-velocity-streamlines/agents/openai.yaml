@@ -1,0 +1,4 @@
+interface:
+  display_name: "单细胞 velocity 流线图"
+  short_description: "在已有 UMAP 速度场上绘制 方向明确的连续流线与清晰大箭尖"
+  default_prompt: "用 $render-velocity-streamlines 把已有 velocity 结果画成 深灰流线和大箭尖的亚群 UMAP。"

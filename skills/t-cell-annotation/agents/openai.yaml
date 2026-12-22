@@ -1,0 +1,4 @@
+interface:
+  display_name: "T-cell 参考注释"
+  short_description: "按身份、分化亚型与功能状态审核 CD4/CD8 和 γδ T 细胞"
+  default_prompt: "使用 $t-cell-annotation 根据实际面板和多基因证据审核 T-cell 注释，保留不确定类别。"

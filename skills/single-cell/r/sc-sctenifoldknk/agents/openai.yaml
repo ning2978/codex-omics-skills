@@ -1,0 +1,6 @@
+interface:
+  display_name: "scTenifoldKnk single-gene knockout"
+  short_description: "Run validated single-gene virtual knockout workflows"
+  default_prompt: "Use $sc-sctenifoldknk to validate the runtime and run a single-gene virtual knockout."
+policy:
+  allow_implicit_invocation: true

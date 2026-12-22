@@ -1,0 +1,11 @@
+{
+  "id": "SC14",
+  "version": "0.8.0",
+  "name": "带方向轴的 UMAP",
+  "source": "http://mp.weixin.qq.com/s?__biz=MzAxMDkxODM1Ng==&mid=2247546483&idx=1&sn=acea4ccfb046a373c767523ccc41a266&chksm=9b4b76c8ac3cffde07fa428320743abf21c5dca307a248df69b90d572e73bea4446d7643f3cf#rd",
+  "source_role": "公众号教程作者；原始代码逐字节保留",
+  "license": "教程/既有脚本未注明统一再分发许可；保留归属",
+  "method_sha256": "c287f046732d9f8cda636c5a23ca5972871c5629e992c80aab1f12ef09e8d894",
+  "reference_sha256": "b16778065cfe669fb9773fd7ee8fc772e9a656aa45c22e7664a8cb37eeb53a11",
+  "implementation": "Independent Python / Matplotlib implementation. Original synthetic fixture. No external runtime or original renderer bundled."
+}

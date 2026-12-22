@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "skill_count": 44,
+  "skill_count": 59,
   "skills": [
     {
       "name": "algorithm-cell2location",
@@ -61,6 +61,16 @@
       "shared_resources": []
     },
     {
+      "name": "codex-protein-clustering",
+      "category": "cross-cutting",
+      "path": "skills/codex-protein-clustering",
+      "description": "对已分割 CODEX 单细胞蛋白强度进行粗聚类，或单独审核已有簇的标注；默认按实际面板进行多 marker 程序初筛和逐簇综合审核。新聚类按证据选择面板、变换、批次处理及 Leiden 或可选 FlowSOM；不用于 RNA counts、重新分割、谱系内重聚类或空间邻域聚类。",
+      "dependencies": [
+        "render-codex-dotplot"
+      ],
+      "shared_resources": []
+    },
+    {
       "name": "environment-installation-policy",
       "category": "_meta",
       "path": "skills/_meta/environment-installation-policy",
@@ -108,6 +118,54 @@
       "shared_resources": []
     },
     {
+      "name": "render-codex-dotplot",
+      "category": "cross-cutting",
+      "path": "skills/render-codex-dotplot",
+      "description": "Render CODEX/IMC protein marker DotPlots from raw-intensity H5AD plus unique-key labels or validated summaries, with marker-wise blue-white-red Z-scores and nonzero-fraction dot areas. Use for CODEX protein DotPlot requests; not RNA/Seurat expression statistics or clustering.",
+      "dependencies": [],
+      "shared_resources": []
+    },
+    {
+      "name": "render-connected-stacked-bar",
+      "category": "cross-cutting",
+      "path": "skills/render-connected-stacked-bar",
+      "description": "用已有组成表绘制竖向连线堆叠柱图（连带堆积图、MR01、connected stacked bars）。支持数量或百分比、继承 UMAP 色板、指定顺序、中文标签及可编辑文字 PDF。适用于比较多个组中同一组类别的构成，不用于推断迁移、转化或配对流量。",
+      "dependencies": [],
+      "shared_resources": []
+    },
+    {
+      "name": "render-enrichment",
+      "category": "cross-cutting",
+      "path": "skills/render-enrichment",
+      "description": "将已有通路结果按组别和数据库绘成横向条形图，显示命中基因数及校正后显著性。适用于已有 FDR 和命中数的 ORA 等通路结果。不得把未校正 P 值当 FDR、推断激活状态或重新计算富集。",
+      "dependencies": [],
+      "shared_resources": []
+    },
+    {
+      "name": "render-expression-heatmap",
+      "category": "cross-cutting",
+      "path": "skills/render-expression-heatmap",
+      "description": "直接显示已验证的长表表达矩阵，沿用基因程序和亚群顺序、注释色条与连续表达色阶。用于绘制已有表达汇总，尤其适合与 marker 气泡图配对。输入须已完成所需转换。",
+      "dependencies": [],
+      "shared_resources": []
+    },
+    {
+      "name": "render-marker-dotplot",
+      "category": "cross-cutting",
+      "path": "skills/render-marker-dotplot",
+      "description": "使用已验证的缩放表达和阳性百分比绘制 SC09 风格紫色气泡图，附亚群与基因分块色条。仅在选择这种展示版式时使用。scRNA、Xenium 和 CODEX 的统计、证据和可测性规则继续由各自的流程管理。需要原始统计时先完成对应流程。",
+      "dependencies": [],
+      "shared_resources": []
+    },
+    {
+      "name": "render-rcn-enrichment-heatmap",
+      "category": "cross-cutting",
+      "path": "skills/render-rcn-enrichment-heatmap",
+      "description": "绘制 RCN × 邻居表型的富集倍数热图，可直接使用 O/E 长表，或从固定空间邻域分配和逐中心计数计算同 ROI 背景的 observed/expected。适用于全体、非上皮或指定表型贡献池。基因表达和通路富集图另用对应绘图工具。",
+      "dependencies": [],
+      "shared_resources": []
+    },
+    {
       "name": "render-scrna-dotplot",
       "category": "cross-cutting",
       "path": "skills/render-scrna-dotplot",
@@ -116,6 +174,22 @@
       "shared_resources": [
         "skills/_shared/dotplot"
       ]
+    },
+    {
+      "name": "render-umap",
+      "category": "cross-cutting",
+      "path": "skills/render-umap",
+      "description": "从已有坐标绘制带方向箭头的分类 UMAP，等比例保留细胞位置、顺序色板和图例。适用于已有二维嵌入和明确分类的散点图。不能生成新坐标、筛除离群点或推断分群。",
+      "dependencies": [],
+      "shared_resources": []
+    },
+    {
+      "name": "render-velocity-streamlines",
+      "category": "cross-cutting",
+      "path": "skills/render-velocity-streamlines",
+      "description": "将已有单细胞 TFvelo 或 RNA velocity 的 UMAP 速度场绘制为亚群连续流线图，或调整既有图的线宽、箭尖、密度与版式。适用于复用已拟合的速度结果和已定坐标。",
+      "dependencies": [],
+      "shared_resources": []
     },
     {
       "name": "render-xenium-dotplot",
@@ -179,7 +253,7 @@
       "name": "sc-pyscenic-regulon-analysis",
       "category": "single-cell/python",
       "path": "skills/single-cell/python/sc-pyscenic-regulon-analysis",
-      "description": "Run or review the pySCENIC GRN-to-motif-pruning-to-AUCell pipeline, including species database contracts, activity/RSS interpretation and exact cell alignment to AnnData. Use for regulon inference or validated existing outputs.",
+      "description": "Run full pySCENIC GRNBoost2-to-cisTarget-to-AUCell inference, explicit sampled technical smoke tests, or read-only validation and interpretation of existing regulons with species database and exact cell-alignment contracts.",
       "dependencies": [],
       "shared_resources": []
     },
@@ -199,6 +273,14 @@
       "dependencies": [
         "workflow-sc-analysis"
       ],
+      "shared_resources": []
+    },
+    {
+      "name": "sc-sctenifoldknk",
+      "category": "single-cell/r",
+      "path": "skills/single-cell/r/sc-sctenifoldknk",
+      "description": "Check an isolated scTenifoldKnk R runtime, run the official smoke example, or perform a single-gene virtual knockout in an explicitly selected scRNA cell population. Excludes multi-target screens, overexpression and automatic enrichment.",
+      "dependencies": [],
       "shared_resources": []
     },
     {
@@ -312,6 +394,16 @@
       "shared_resources": []
     },
     {
+      "name": "t-cell-annotation",
+      "category": "cross-cutting",
+      "path": "skills/t-cell-annotation",
+      "description": "为 scRNA/snRNA 或细胞分辨率空间转录组审核 CD4、CD8 与 γδ T-cell 注释，按实际面板区分身份、分化亚型和功能状态。用于 T 细胞参考注释、已有簇复核与证据表；不自动启动重聚类、细胞删除或正式注释迁移。",
+      "dependencies": [
+        "sc-marker-annotation"
+      ],
+      "shared_resources": []
+    },
+    {
       "name": "visium-spot-niche-annotation",
       "category": "spatial/low-resolution/visium-spot",
       "path": "skills/spatial/low-resolution/visium-spot/visium-spot-niche-annotation",
@@ -391,6 +483,35 @@
       ]
     },
     {
+      "name": "xenium-explorer-cell-groups",
+      "category": "cross-cutting",
+      "path": "skills/xenium-explorer-cell-groups",
+      "description": "将已有 Xenium 细胞类型或聚类标签导出为带颜色的 Explorer 自定义细胞分组 CSV，核验条形码与标签，并排查 CSV 误传 GeoJSON 入口。用于细胞注释导入准备，不用于区域多边形转换、原始实验打包或重新分析。",
+      "dependencies": [],
+      "shared_resources": []
+    },
+    {
+      "name": "xenium-explorer-package",
+      "category": "cross-cutting",
+      "path": "skills/xenium-explorer-package",
+      "description": "整理本地或百度网盘的 Xenium 原始输出为可整目录下载的 Xenium Explorer 文件包，检查入口相对路径并核验复制结果。用于原始文件归档与 Explorer 导入准备，不用于重新分析、分割或表达格式转换。",
+      "dependencies": [],
+      "shared_resources": []
+    },
+    {
+      "name": "xenium-foreign-gene-mask",
+      "category": "cross-cutting",
+      "path": "skills/xenium-foreign-gene-mask",
+      "description": "Use when single-cell or cell-resolved spatial omics analysis encounters extensive suspected foreign-lineage contamination and gene-signal masking is requested. Extract cells by clustering keys, audit candidate genes, and after gene-list confirmation zero them in a separate count layer before fresh QC and clustering. Not for spot mixtures, cell-exclusion cleanup, or inferred ambient-RNA correction.",
+      "dependencies": [
+        "render-xenium-dotplot",
+        "sc-integration-clustering",
+        "sc-marker-annotation",
+        "workflow-sc-analysis"
+      ],
+      "shared_resources": []
+    },
+    {
       "name": "xenium-rcn-anchor-nearest-cell-analysis",
       "category": "spatial/high-resolution/xenium",
       "path": "skills/spatial/high-resolution/xenium/xenium-rcn-anchor-nearest-cell-analysis",
@@ -459,6 +580,14 @@
       "shared_resources": [
         "skills/_shared/spatial"
       ]
+    },
+    {
+      "name": "xenium-tumor-boundary",
+      "category": "spatial/high-resolution/xenium",
+      "path": "skills/spatial/high-resolution/xenium/xenium-tumor-boundary",
+      "description": "Build, compare, validate, lock or reuse Xenium tumor-region boundaries, signed distances and exterior/interface zones from annotated segmented cells. Use for tumor boundary/depth/zone analysis; not cell identity annotation, cell resegmentation or expression reclustering.",
+      "dependencies": [],
+      "shared_resources": []
     }
   ]
 }

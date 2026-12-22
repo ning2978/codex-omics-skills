@@ -1,0 +1,4 @@
+interface:
+  display_name: "紫色 Marker DotPlot"
+  short_description: "使用已验证的缩放表达和阳性百分比绘制 SC09 风格紫色气泡图，附亚群与基因分块色条。"
+  default_prompt: "请使用 $render-marker-dotplot 和已核实的输入绘制紫色 Marker DotPlot，核对数值与图例。"

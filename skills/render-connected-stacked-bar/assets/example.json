@@ -1,0 +1,9 @@
+{
+  "columns":{"sample":"阶段","group":"细胞类型","value":"数量"},
+  "unit":"count","mode":"count","show_counts":true,
+  "sample_order":["基线","随访组甲","随访组乙","终点"],
+  "group_order":["淋巴细胞","髓系细胞","上皮细胞","成纤维细胞"],
+  "palette":{"淋巴细胞":"#126a76","髓系细胞":"#e29c42","上皮细胞":"#6374b6","成纤维细胞":"#ae5272"},
+  "title":"各组细胞数量与组成（模拟数据）","ylabel":"细胞数","legend_title":"细胞类型",
+  "width":8.4,"height":4.9,"dpi":300,"formats":["png","pdf"]
+}

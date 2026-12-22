@@ -1,119 +1,175 @@
 {
   "algorithm-cell2location": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "algorithm-cellcharter": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "algorithm-commot": {
-    "skills": [],
     "resources": [
       "skills/_shared/spatial"
-    ]
+    ],
+    "skills": []
   },
   "algorithm-rctd": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "algorithm-tangram": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "cell2location-result-visualization": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "codex-imc-neighborhood-analysis": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
+  },
+  "codex-protein-clustering": {
+    "resources": [],
+    "skills": [
+      "render-codex-dotplot"
+    ]
   },
   "environment-installation-policy": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "h5ad-to-r-bridge": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "omics-analysis-runtime-preflight": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
+  },
+  "omics-environment-setup": {
+    "resources": [],
+    "skills": [
+      "environment-installation-policy",
+      "omics-analysis-runtime-preflight",
+      "h5ad-to-r-bridge",
+      "sc-sample-level-comparison",
+      "render-scrna-dotplot",
+      "render-xenium-dotplot"
+    ]
   },
   "publication-grade-omics-analysis": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
+  },
+  "render-codex-dotplot": {
+    "resources": [],
+    "skills": []
+  },
+  "render-connected-stacked-bar": {
+    "resources": [],
+    "skills": []
+  },
+  "render-enrichment": {
+    "resources": [],
+    "skills": []
+  },
+  "render-expression-heatmap": {
+    "resources": [],
+    "skills": []
+  },
+  "render-marker-dotplot": {
+    "resources": [],
+    "skills": []
+  },
+  "render-rcn-enrichment-heatmap": {
+    "resources": [],
+    "skills": []
   },
   "render-scrna-dotplot": {
-    "skills": [],
     "resources": [
       "skills/_shared/dotplot"
-    ]
+    ],
+    "skills": []
+  },
+  "render-umap": {
+    "resources": [],
+    "skills": []
+  },
+  "render-velocity-streamlines": {
+    "resources": [],
+    "skills": []
   },
   "render-xenium-dotplot": {
-    "skills": [],
     "resources": [
       "skills/_shared/dotplot"
-    ]
+    ],
+    "skills": []
   },
   "sc-cell-communication": {
+    "resources": [],
     "skills": [
       "workflow-sc-analysis"
-    ],
-    "resources": []
+    ]
   },
   "sc-integration-clustering": {
+    "resources": [],
     "skills": [
       "workflow-sc-analysis"
-    ],
-    "resources": []
+    ]
   },
   "sc-marker-annotation": {
+    "resources": [],
     "skills": [
       "workflow-sc-analysis"
-    ],
-    "resources": []
+    ]
   },
   "sc-multiomics-tcr-vdj-analysis": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "sc-preprocessing-qc": {
+    "resources": [],
     "skills": [
       "workflow-sc-analysis"
-    ],
-    "resources": []
+    ]
   },
   "sc-pyscenic-regulon-analysis": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "sc-r-monocle2-analysis": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "sc-sample-level-comparison": {
+    "resources": [],
     "skills": [
       "workflow-sc-analysis"
-    ],
-    "resources": []
+    ]
+  },
+  "sc-sctenifoldknk": {
+    "resources": [],
+    "skills": []
   },
   "sc-subcluster-analysis": {
+    "resources": [],
     "skills": [
       "sc-integration-clustering",
       "sc-marker-annotation",
       "workflow-sc-analysis"
-    ],
-    "resources": []
+    ]
   },
   "sc-velocity-paga-cellrank-analysis": {
+    "resources": [],
     "skills": [
       "workflow-sc-analysis"
-    ],
-    "resources": []
+    ]
   },
   "skills-taxonomy": {
+    "resources": [
+      "skills/_shared/dotplot"
+    ],
     "skills": [
       "algorithm-cell2location",
       "algorithm-cellcharter",
@@ -158,127 +214,140 @@
       "xenium-scrna-label-transfer",
       "xenium-segmentation-new",
       "omics-environment-setup"
-    ],
-    "resources": [
-      "skills/_shared/dotplot"
     ]
   },
   "spatial-null-model": {
-    "skills": [],
     "resources": [
       "skills/_shared/spatial"
-    ]
+    ],
+    "skills": []
   },
   "squidpy-spatial-image-features": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "st-data-preparation": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "stlearn-spatial-trajectory": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
+  },
+  "t-cell-annotation": {
+    "resources": [],
+    "skills": [
+      "sc-marker-annotation"
+    ]
   },
   "visium-spot-niche-annotation": {
+    "resources": [],
     "skills": [
       "sc-marker-annotation"
-    ],
-    "resources": []
+    ]
   },
   "visium-spot-squidpy-proximity": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "visiumhd-cellcharter-visualization": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "visiumhd-qc-analysis": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "visiumhd-spatial-domain-neighborhood": {
+    "resources": [],
     "skills": [
       "sc-marker-annotation"
-    ],
-    "resources": []
+    ]
   },
   "workflow-deconvolution-run": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "workflow-sc-analysis": {
+    "resources": [],
     "skills": [
       "omics-analysis-runtime-preflight",
       "sc-integration-clustering",
       "sc-marker-annotation",
       "sc-preprocessing-qc",
       "sc-sample-level-comparison"
-    ],
-    "resources": []
+    ]
   },
   "workflow-st-analysis": {
+    "resources": [
+      "skills/_shared/spatial"
+    ],
     "skills": [
       "sc-marker-annotation",
       "workflow-sc-analysis"
-    ],
-    "resources": [
-      "skills/_shared/spatial"
+    ]
+  },
+  "xenium-explorer-cell-groups": {
+    "resources": [],
+    "skills": []
+  },
+  "xenium-explorer-package": {
+    "resources": [],
+    "skills": []
+  },
+  "xenium-foreign-gene-mask": {
+    "resources": [],
+    "skills": [
+      "sc-marker-annotation",
+      "sc-integration-clustering",
+      "workflow-sc-analysis",
+      "render-xenium-dotplot"
     ]
   },
   "xenium-rcn-anchor-nearest-cell-analysis": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "xenium-resegmentation": {
-    "skills": [],
     "resources": [
       "skills/_shared/spatial"
-    ]
+    ],
+    "skills": []
   },
   "xenium-roi-dapi-overlays": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "xenium-roi-h5ad-qc-segmentation": {
-    "skills": [],
-    "resources": []
+    "resources": [],
+    "skills": []
   },
   "xenium-scimap-neighborhood-analysis": {
-    "skills": [
-      "workflow-st-analysis"
-    ],
     "resources": [
       "skills/_shared/spatial"
+    ],
+    "skills": [
+      "workflow-st-analysis"
     ]
   },
   "xenium-scrna-label-transfer": {
-    "skills": [
-      "sc-marker-annotation"
-    ],
     "resources": [
       "skills/_shared/spatial"
+    ],
+    "skills": [
+      "sc-marker-annotation"
     ]
   },
   "xenium-segmentation-new": {
-    "skills": [
-      "workflow-st-analysis"
-    ],
     "resources": [
       "skills/_shared/spatial"
+    ],
+    "skills": [
+      "workflow-st-analysis"
     ]
   },
-  "omics-environment-setup": {
-    "skills": [
-      "environment-installation-policy",
-      "omics-analysis-runtime-preflight",
-      "h5ad-to-r-bridge",
-      "sc-sample-level-comparison",
-      "render-scrna-dotplot",
-      "render-xenium-dotplot"
-    ],
-    "resources": []
+  "xenium-tumor-boundary": {
+    "resources": [],
+    "skills": []
   }
 }

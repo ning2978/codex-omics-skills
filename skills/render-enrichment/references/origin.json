@@ -1,0 +1,11 @@
+{
+  "id": "BK35",
+  "version": "0.8.0",
+  "name": "分组 GO / KEGG 通路",
+  "source": "http://mp.weixin.qq.com/s?__biz=MzAxMDkxODM1Ng==&mid=2247554296&idx=1&sn=f978ef66004dd1cbc557cc80b694e3cf&chksm=9b4b5443ac3cdd55b061325f25f5663536e37e8b08b14d335d260d79c3880fcbee0e781b4aa1#rd",
+  "source_role": "USER_SUPPLIED：用户提供的既有 Fig3a.R，未确认论文作者身份",
+  "license": "教程/既有脚本未注明统一再分发许可；保留归属",
+  "method_sha256": "94f2749e0322466476d81451d5bdf71907ee34fcd3d92451ca3458eb7bbd0111",
+  "reference_sha256": "e2feea248ae24e5f37205abccddd3fd0dc83b4a4f6478fb246c0623298733e1c",
+  "implementation": "Independent Python / Matplotlib implementation. Original synthetic fixture. No external runtime or original renderer bundled."
+}

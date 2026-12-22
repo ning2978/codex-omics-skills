@@ -1,0 +1,11 @@
+{
+  "id": "SC09",
+  "version": "0.8.0",
+  "name": "基因表达气泡图",
+  "source": "http://mp.weixin.qq.com/s?__biz=MzAxMDkxODM1Ng==&mid=2247545796&idx=1&sn=bb7ae79db9b3c3a0542187e1b6b31bc5&chksm=9b4b737fac3cfa69725fff74f60e2a2095a5ddd196b31b8384da2aeb44270efba303332cd68e#rd",
+  "source_role": "ORIGINAL_AUTHOR：公众号教程作者，不冒称论文作者绘图代码",
+  "license": "教程/既有脚本未注明统一再分发许可；保留归属",
+  "method_sha256": "006217897050b3c300519ad7ff0254cb2ad1fa37271b74bae736d2a64f9aaf71",
+  "reference_sha256": "01d28ed6fa07b5a44a0352cb66bf2a737b828cae646abb4dda63c5206bf1a55d",
+  "implementation": "Independent Python / Matplotlib implementation. Original synthetic fixture. No external runtime or original renderer bundled."
+}

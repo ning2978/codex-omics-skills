@@ -58,3 +58,5 @@ Default to PNG with no explanatory text below the figure. Put methods, provenanc
 and qualifications in documentation/result records; preserve meaningful axes,
 ticks, panel labels, program strips, legends and color bars. Choose titles for
 the task and inspect exported PNGs for overlap, cropping and excessive margins.
+
+Evaluate intrinsic identity first using intensity, detection, same-cell coexpression and biological replicate support. Record subtype, functional state and mixed signals separately. Preserve candidate, review, exploratory and pending grades. Dual positivity alone never justifies exclusion.

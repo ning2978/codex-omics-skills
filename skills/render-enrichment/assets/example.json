@@ -1,0 +1,21 @@
+{
+  "title": "通路富集",
+  "formats": [
+    "png",
+    "pdf"
+  ],
+  "group_order": [
+    "基线组",
+    "随访组"
+  ],
+  "palette": {
+    "GO BP": "#fac0a1",
+    "KEGG": "#94bce0"
+  },
+  "dpi": 180,
+  "database_order": [
+    "GO BP",
+    "KEGG"
+  ],
+  "wrap": 30
+}
