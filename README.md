@@ -9,10 +9,6 @@ shared resources, explicit evidence contracts and synthetic regression tests.
 
 **源码公开，仅限非商业使用。** 允许非商业修改和免费再分发，商业使用须事先另获书面授权。详见 [CellWeft 非商业许可协议 1.0](LICENSE)。
 
-## 本地实验应用
-
-[Amplify · qRT-PCR 本地实验工作台](apps/amplify-qrtpcr-local/README.md) 覆盖 RNA 抽提到 Ct 登记，支持 96 孔批量选孔、配液计算、附件及备份。每位使用者在自己的电脑独立运行，数据保存在本机。Windows 安装 Node.js 24 后可双击应用目录中的 `start-local.cmd` 启动。
-
 ## 技能目录
 
 从 [`f396e90`](https://github.com/ning2978/codex-omics-skills/commit/f396e9016c6236f15be69241564b8a7a974d2a6d) 的 44 项更新至 [`8688e75`](https://github.com/ning2978/codex-omics-skills/commit/8688e758f604561fffe9956f11cc6d5d5f4b42d2) 的 **59 项**，其中 **新增 15 项、修订 6 项、沿用 38 项**。[查看版本差异](https://github.com/ning2978/codex-omics-skills/compare/f396e90...8688e75)
