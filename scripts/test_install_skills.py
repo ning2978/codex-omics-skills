@@ -29,10 +29,14 @@ class InstallTests(unittest.TestCase):
         expected = {r['name'] for r in expanded}
         actual = {p.parent.name for p in self.target.rglob('SKILL.md')}
         self.assertEqual(actual, expected)
+        license_text = (ROOT / "LICENSE").read_bytes()
         for record in expanded:
+            installed = self.target / Path(record["path"]).relative_to("skills")
+            self.assertEqual((installed / "CELLWEFT-LICENSE.txt").read_bytes(), license_text)
             for resource in record['shared_resources']:
                 source = ROOT / resource
                 dest = self.target / source.relative_to(ROOT/'skills')
+                self.assertEqual((dest / "CELLWEFT-LICENSE.txt").read_bytes(), license_text)
                 for path in source.rglob('*'):
                     if path.is_file() and '__pycache__' not in path.parts:
                         self.assertEqual(path.read_bytes(), (dest/path.relative_to(source)).read_bytes())

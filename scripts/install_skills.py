@@ -129,6 +129,8 @@ def main() -> int:
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copytree(source, destination, dirs_exist_ok=args.force,
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache"))
+            # Keep the terms with a standalone install without replacing other licenses.
+            shutil.copyfile(repo_root / "LICENSE", destination / "CELLWEFT-LICENSE.txt")
         copied += 1
 
     print(

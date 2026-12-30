@@ -7,6 +7,8 @@ CODEX/IMC、DotPlot，以及环境、运行时和发表级质量控制。发布�
 Reusable skills for single-cell and spatial omics, with portable scripts,
 shared resources, explicit evidence contracts and synthetic regression tests.
 
+**源码公开，仅限非商业使用。** 允许非商业修改和免费再分发，商业使用须事先另获书面授权。详见 [CellWeft 非商业许可协议 1.0](LICENSE)。
+
 ## 本地实验应用
 
 [Amplify · qRT-PCR 本地实验工作台](apps/amplify-qrtpcr-local/README.md) 覆盖 RNA 抽提到 Ct 登记，支持 96 孔批量选孔、配液计算、附件及备份。每位使用者在自己的电脑独立运行，数据保存在本机。Windows 安装 Node.js 24 后可双击应用目录中的 `start-local.cmd` 启动。
@@ -157,6 +159,7 @@ python scripts/install_skills.py --force
 ```
 
 按名称、分类或全量安装均递归包含 catalog 声明的 skill 依赖和共享资源。
+安装器在本次复制的每个技能和共享资源目录中附上 `CELLWEFT-LICENSE.txt`。
 [`dependencies.json`](dependencies.json) 声明资源所有者、代码依赖和必要路由叶节点；
 条件性方法建议不一律视为依赖。taxonomy 安装包含完整路由集合。`--name` 可重复，
 与 `--category` 同时使用时先取交集，再展开依赖。
@@ -246,20 +249,17 @@ python skills/_shared/dotplot/tests/verify_style.py --rscript /path/to/Rscript -
 
 本次发布的检查结果与未执行范围见 [VALIDATION.md](VALIDATION.md)。
 
-## 开源许可证 / License
+## 非商业许可 / Noncommercial license
 
-本仓库的原创代码、Skills 指令和配套文档采用 [MIT License](LICENSE)
-（SPDX 标识：`MIT`），版权声明为 `Copyright (c) 2026 ning2978`。
-除另有明确许可声明的内容外，允许任何人免费使用、复制、修改、合并、发布、
-分发、再许可和销售，包括商业用途；分发本软件的副本或实质性部分时，必须保留
-版权声明及许可声明。软件按“原样”提供，不提供任何担保。完整条款以
-根目录 [LICENSE](LICENSE) 的英文文本为准。
+本仓库中权利人有权授权的原创代码、技能指令、模板、示例与文档采用
+[CellWeft 非商业许可协议 1.0](LICENSE)（`LicenseRef-CellWeft-NC-1.0`）。
 
-第三方依赖、外部工具、数据集及另有声明的第三方内容仍适用各自的许可证和
-使用条款；本仓库的 MIT 许可证不替代这些授权。单独复制或分发 Skills、脚本
-或配套文档时，请一并附上本仓库的 `LICENSE` 文件。
+- 允许非商业学习、科研、教学、修改及免费分享原版或修改版。再分发时请保留版权与许可声明、附上许可全文、标明改动，延续非商业条件。
+- 商业使用须事先另获相应权利人的书面授权，包括转售、用于收费课程或付费分析服务、商业软件集成和营利业务的内部生产流程。
+- 独立完成的研究数据和论文不因使用本项目自动受此许可约束。第三方依赖、工具、教程、既有脚本、厂商文档、商标及数据集遵循各自条款。来源说明不构成再授权。
+- 本次许可变更不追溯改变已按原许可取得的版本。此前版本的条款见[变更前的许可](https://github.com/ning2978/codex-omics-skills/blob/d69238af425cd61b2816766b03530e3fce2b2b8f/LICENSE)。
 
-Original code, skill instructions, and accompanying documentation are licensed
-under the [MIT License](LICENSE), except where otherwise noted. Third-party
-dependencies, tools, datasets, and separately licensed materials remain subject
-to their own licenses and terms.
+Original materials in this version are source-available for noncommercial use.
+Modification and free redistribution are allowed under the [license](LICENSE).
+Commercial use requires separate prior written permission. Third-party rights
+and prior grants are unaffected.
