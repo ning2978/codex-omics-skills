@@ -11,44 +11,130 @@ shared resources, explicit evidence contracts and synthetic regression tests.
 
 [Amplify · qRT-PCR 本地实验工作台](apps/amplify-qrtpcr-local/README.md) 覆盖 RNA 抽提到 Ct 登记，支持 96 孔批量选孔、配液计算、附件及备份。每位使用者在自己的电脑独立运行，数据保存在本机。Windows 安装 Node.js 24 后可双击应用目录中的 `start-local.cmd` 启动。
 
-## 发布范围
+## 技能目录
 
-| 分组 | 数量 | 内容 |
-|---|---:|---|
-| `_meta` | 4 | taxonomy、环境部署、运行时预检、conda/pip 环境策略 |
-| `single-cell` | 13 | QC、整合聚类、marker 注释、样本比较、通信、子聚类、轨迹、regulon、VDJ、Monocle2、R 桥接、workflow |
-| `spatial` | 26 | shared、Visium spot/HD、Xenium、CODEX/IMC，含空间零模型和重分割输入审计 |
-| 发表级分析 | 1 | 证据、统计与审稿检查 |
-| DotPlot | 2 | scRNA 与 Xenium，共享 native Seurat 数值和渲染引擎 |
-| 新增通用工具 | 13 | 蛋白聚类、T 细胞、Explorer、基因屏蔽及绘图 |
-| **总计** | **59** | [`catalog.json`](catalog.json) |
+从 [`f396e90`](https://github.com/ning2978/codex-omics-skills/commit/f396e9016c6236f15be69241564b8a7a974d2a6d) 的 44 项更新至 [`8688e75`](https://github.com/ning2978/codex-omics-skills/commit/8688e758f604561fffe9956f11cc6d5d5f4b42d2) 的 **59 项**，其中 **新增 15 项、修订 6 项、沿用 38 项**。[查看版本差异](https://github.com/ning2978/codex-omics-skills/compare/f396e90...8688e75)
+
+点击技能名称查看使用说明。按名称安装时，安装器会根据 [`catalog.json`](catalog.json) 自动解析依赖。
+
+- [环境管理与分析规范（5）](#环境管理与分析规范)
+- [单细胞分析（14）](#单细胞分析)
+- [空间转录组通用分析（7）](#空间转录组通用分析)
+- [Visium 与 Visium HD（10）](#visium-与-visium-hd)
+- [Xenium（11）](#xenium)
+- [CODEX 与空间蛋白组（2）](#codex-与空间蛋白组)
+- [科研绘图（10）](#科研绘图)
+- [六项修订说明](#六项修订说明)
+- [安装](#安装)
 
 同时包含 `_shared/dotplot`、`_shared/spatial`、各 skill 的脚本、参考文档和
 合成数据测试。不包含患者数据、项目 annotation registry、结果、日志、缓存、
 服务器绝对路径或项目专用绘图 skill。历史 Git 提交保留。
 
-路由入口为 [skills-taxonomy](skills/_meta/skills-taxonomy/SKILL.md)。
+路由入口为 `skills-taxonomy`。
 选择最小相关 skill，并在实际需要时加载其资源；安装依赖不意味着自动运行分析。
 
-## 本轮更新
+### 环境管理与分析规范
 
-同步 pySCENIC 运行脚本、注释证据与图件验收规范。新增以下技能，按名称安装会解析关联依赖。
+| 技能 | 功能 | 状态 |
+|---|---|---|
+| [`skills-taxonomy`](skills/_meta/skills-taxonomy/SKILL.md) | 技能分类与工作流路由 | 修订 |
+| [`environment-installation-policy`](skills/_meta/environment-installation-policy/SKILL.md) | 环境安装规范 | 沿用 |
+| [`omics-environment-setup`](skills/_meta/omics-environment-setup/SKILL.md) | 组学分析环境部署 | 沿用 |
+| [`omics-analysis-runtime-preflight`](skills/_meta/omics-analysis-runtime-preflight/SKILL.md) | 分析运行前检查 | 沿用 |
+| [`publication-grade-omics-analysis`](skills/publication-grade-omics-analysis/SKILL.md) | 发表级分析质量控制 | 沿用 |
 
-- `codex-protein-clustering`
-- `render-codex-dotplot`
-- `render-connected-stacked-bar`
-- `render-enrichment`
-- `render-expression-heatmap`
-- `render-marker-dotplot`
-- `render-rcn-enrichment-heatmap`
-- `render-umap`
-- `render-velocity-streamlines`
-- `single-cell/r/sc-sctenifoldknk`
-- `spatial/high-resolution/xenium/xenium-tumor-boundary`
-- `t-cell-annotation`
-- `xenium-explorer-cell-groups`
-- `xenium-explorer-package`
-- `xenium-foreign-gene-mask`
+### 单细胞分析
+
+| 技能 | 功能 | 状态 |
+|---|---|---|
+| [`workflow-sc-analysis`](skills/single-cell/workflow/workflow-sc-analysis/SKILL.md) | 单细胞完整分析流程 | 沿用 |
+| [`sc-preprocessing-qc`](skills/single-cell/python/sc-preprocessing-qc/SKILL.md) | 预处理与质量控制 | 沿用 |
+| [`sc-integration-clustering`](skills/single-cell/python/sc-integration-clustering/SKILL.md) | 整合、降维与聚类 | 沿用 |
+| [`sc-marker-annotation`](skills/single-cell/python/sc-marker-annotation/SKILL.md) | Marker 筛选与细胞注释 | 修订 |
+| [`sc-subcluster-analysis`](skills/single-cell/python/sc-subcluster-analysis/SKILL.md) | 亚群聚类与迭代审核 | 修订 |
+| [`t-cell-annotation`](skills/t-cell-annotation/SKILL.md) | T 细胞精细注释 | 新增 |
+| [`sc-sample-level-comparison`](skills/single-cell/python/sc-sample-level-comparison/SKILL.md) | 样本水平组间比较 | 沿用 |
+| [`sc-cell-communication`](skills/single-cell/python/sc-cell-communication/SKILL.md) | 细胞通讯分析 | 沿用 |
+| [`sc-multiomics-tcr-vdj-analysis`](skills/single-cell/python/sc-multiomics-tcr-vdj-analysis/SKILL.md) | TCR/VDJ 多组学分析 | 沿用 |
+| [`sc-pyscenic-regulon-analysis`](skills/single-cell/python/sc-pyscenic-regulon-analysis/SKILL.md) | 转录调控网络分析 | 修订 |
+| [`sc-velocity-paga-cellrank-analysis`](skills/single-cell/python/sc-velocity-paga-cellrank-analysis/SKILL.md) | RNA velocity 与细胞命运 | 沿用 |
+| [`sc-r-monocle2-analysis`](skills/single-cell/r/sc-r-monocle2-analysis/SKILL.md) | Monocle2 拟时序 | 沿用 |
+| [`sc-sctenifoldknk`](skills/single-cell/r/sc-sctenifoldknk/SKILL.md) | 虚拟基因敲除 | 新增 |
+| [`h5ad-to-r-bridge`](skills/single-cell/shared/h5ad-to-r-bridge/SKILL.md) | Python 与 R 数据转换 | 沿用 |
+
+### 空间转录组通用分析
+
+| 技能 | 功能 | 状态 |
+|---|---|---|
+| [`workflow-st-analysis`](skills/spatial/shared/workflow-st-analysis/SKILL.md) | 空间转录组完整流程 | 沿用 |
+| [`st-data-preparation`](skills/spatial/low-resolution/visium-spot/st-data-preparation/SKILL.md) | 空间数据准备 | 沿用 |
+| [`algorithm-cellcharter`](skills/spatial/shared/algorithm-cellcharter/SKILL.md) | 空间生态位识别 | 沿用 |
+| [`algorithm-commot`](skills/spatial/shared/algorithm-commot/SKILL.md) | 空间细胞通讯 | 沿用 |
+| [`spatial-null-model`](skills/spatial/shared/spatial-null-model/SKILL.md) | 空间零模型与置换检验 | 沿用 |
+| [`squidpy-spatial-image-features`](skills/spatial/shared/squidpy-spatial-image-features/SKILL.md) | 空间图像特征 | 沿用 |
+| [`stlearn-spatial-trajectory`](skills/spatial/low-resolution/visium-spot/stlearn-spatial-trajectory/SKILL.md) | 空间轨迹分析 | 沿用 |
+
+### Visium 与 Visium HD
+
+| 技能 | 功能 | 状态 |
+|---|---|---|
+| [`workflow-deconvolution-run`](skills/spatial/shared/workflow-deconvolution-run/SKILL.md) | 解卷积分析流程 | 沿用 |
+| [`algorithm-cell2location`](skills/spatial/low-resolution/visium-spot/algorithm-cell2location/SKILL.md) | Cell2location | 沿用 |
+| [`algorithm-rctd`](skills/spatial/low-resolution/visium-spot/algorithm-rctd/SKILL.md) | RCTD | 沿用 |
+| [`algorithm-tangram`](skills/spatial/shared/algorithm-tangram/SKILL.md) | Tangram | 沿用 |
+| [`cell2location-result-visualization`](skills/spatial/low-resolution/visium-spot/cell2location-result-visualization/SKILL.md) | 解卷积结果可视化 | 沿用 |
+| [`visium-spot-niche-annotation`](skills/spatial/low-resolution/visium-spot/visium-spot-niche-annotation/SKILL.md) | Spot 生态位注释 | 沿用 |
+| [`visium-spot-squidpy-proximity`](skills/spatial/low-resolution/visium-spot/visium-spot-squidpy-proximity/SKILL.md) | 空间邻近分析 | 沿用 |
+| [`visiumhd-qc-analysis`](skills/spatial/high-resolution/visium-hd/visiumhd-qc-analysis/SKILL.md) | Visium HD 质量控制 | 沿用 |
+| [`visiumhd-spatial-domain-neighborhood`](skills/spatial/high-resolution/visium-hd/visiumhd-spatial-domain-neighborhood/SKILL.md) | 空间结构域与邻域 | 沿用 |
+| [`visiumhd-cellcharter-visualization`](skills/spatial/high-resolution/visium-hd/visiumhd-cellcharter-visualization/SKILL.md) | CellCharter 可视化 | 沿用 |
+
+### Xenium
+
+| 技能 | 功能 | 状态 |
+|---|---|---|
+| [`xenium-roi-h5ad-qc-segmentation`](skills/spatial/high-resolution/xenium/xenium-roi-h5ad-qc-segmentation/SKILL.md) | ROI 数据与分割质控 | 沿用 |
+| [`xenium-roi-dapi-overlays`](skills/spatial/high-resolution/xenium/xenium-roi-dapi-overlays/SKILL.md) | DAPI 图像叠加 | 沿用 |
+| [`xenium-segmentation-new`](skills/spatial/high-resolution/xenium/xenium-segmentation-new/SKILL.md) | 细胞分割 | 沿用 |
+| [`xenium-resegmentation`](skills/spatial/high-resolution/xenium/xenium-resegmentation/SKILL.md) | 重新分割 | 沿用 |
+| [`xenium-scrna-label-transfer`](skills/spatial/high-resolution/xenium/xenium-scrna-label-transfer/SKILL.md) | 单细胞标签迁移 | 沿用 |
+| [`xenium-scimap-neighborhood-analysis`](skills/spatial/high-resolution/xenium/xenium-scimap-neighborhood-analysis/SKILL.md) | 空间邻域与 RCN 分析 | 沿用 |
+| [`xenium-rcn-anchor-nearest-cell-analysis`](skills/spatial/high-resolution/xenium/xenium-rcn-anchor-nearest-cell-analysis/SKILL.md) | 锚点最近邻分析 | 沿用 |
+| [`xenium-tumor-boundary`](skills/spatial/high-resolution/xenium/xenium-tumor-boundary/SKILL.md) | 肿瘤边界与空间分区 | 新增 |
+| [`xenium-foreign-gene-mask`](skills/xenium-foreign-gene-mask/SKILL.md) | 外源基因信号屏蔽 | 新增 |
+| [`xenium-explorer-package`](skills/xenium-explorer-package/SKILL.md) | Explorer 数据包制作 | 新增 |
+| [`xenium-explorer-cell-groups`](skills/xenium-explorer-cell-groups/SKILL.md) | Explorer 细胞分组导出 | 新增 |
+
+### CODEX 与空间蛋白组
+
+| 技能 | 功能 | 状态 |
+|---|---|---|
+| [`codex-protein-clustering`](skills/codex-protein-clustering/SKILL.md) | 蛋白表达聚类与注释 | 新增 |
+| [`codex-imc-neighborhood-analysis`](skills/spatial/high-resolution/codex-imc/codex-imc-neighborhood-analysis/SKILL.md) | 空间蛋白组邻域分析 | 沿用 |
+
+### 科研绘图
+
+| 技能 | 功能 | 状态 |
+|---|---|---|
+| [`render-scrna-dotplot`](skills/render-scrna-dotplot/SKILL.md) | scRNA DotPlot | 修订 |
+| [`render-xenium-dotplot`](skills/render-xenium-dotplot/SKILL.md) | Xenium DotPlot | 修订 |
+| [`render-codex-dotplot`](skills/render-codex-dotplot/SKILL.md) | CODEX DotPlot | 新增 |
+| [`render-marker-dotplot`](skills/render-marker-dotplot/SKILL.md) | 通用 Marker DotPlot | 新增 |
+| [`render-umap`](skills/render-umap/SKILL.md) | UMAP | 新增 |
+| [`render-expression-heatmap`](skills/render-expression-heatmap/SKILL.md) | 表达热图 | 新增 |
+| [`render-enrichment`](skills/render-enrichment/SKILL.md) | 富集分析图 | 新增 |
+| [`render-rcn-enrichment-heatmap`](skills/render-rcn-enrichment-heatmap/SKILL.md) | RCN 富集热图 | 新增 |
+| [`render-connected-stacked-bar`](skills/render-connected-stacked-bar/SKILL.md) | 连线堆叠柱状图 | 新增 |
+| [`render-velocity-streamlines`](skills/render-velocity-streamlines/SKILL.md) | RNA velocity 流线图 | 新增 |
+
+### 六项修订说明
+
+- **`skills-taxonomy`** 补齐 15 项新增技能的路由，涵盖蛋白聚类、细胞注释、空间数据导出和绘图等任务。
+- **`sc-marker-annotation`** 先结合表达强度、检出率、同细胞共表达和生物学重复判断内源身份，再分别记录亚型、功能状态和混合信号。
+- **`sc-subcluster-analysis`** 在亚群复审中保留候选、待复核等证据等级。仅凭双阳性不能排除细胞。
+- **`sc-pyscenic-regulon-analysis`** 提供 GRNBoost2 → cisTarget → AUCell 全流程运行与验收脚本，区分全量推断、抽样技术测试和既有结果只读验收。
+- **`render-scrna-dotplot`** 和 **`render-xenium-dotplot`** 统一核对命名 marker 的来源、别名和覆盖率。合并标签后按成员细胞重算统计量再缩放。导出时检查图例、裁切和重叠，交付 PDF 时还需核验嵌入字体和可编辑文字。
 
 ## 安装
 
